@@ -1,0 +1,136 @@
+<div class="page-wrapper">
+
+
+
+  <!-- <div class="stricky-heade stricked-menu main-menu">
+	<div class="sticky-header__content"></div>
+</div> -->
+  <!-- /.stricky-header -->
+  <!--Main Slider Start-->
+
+  <!--Main Slider End-->
+
+
+
+
+  <div class="clear:both;"></div>
+
+
+  <div class="active-dark-mode">
+    <div class=" breadcrum-area">
+      <div class="container">
+        <div class="breadcrumb">
+          <ul class="list-unstyled">
+            <li><a routerLink="/">Home</a></li>
+            <li class="active">Login</li>
+          </ul>
+          <h1 class="title h2">Login</h1>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="main-container parallax-animation margin-top-0  active-dark-mode">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+          <div class="box-container">
+            <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+              <div class="number" data-parallax='{"y": -40}'>01</div>
+              <div class="text-block">
+                <h3 class="box-title md" data-parallax='{"y": -80}'>Login</h3>
+
+                <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                  <div class="row">
+                    <div class="col-xl-5 col-lg-7 offset-lg-2 wow fadeInUp animated" data-wow-delay="300ms">
+                      <div class=" shadow-box mb-5">
+                        <form [formGroup]="addLogin" (ngSubmit)="onSubmit()" class="axil-contact-form">
+
+                          <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" class="form-control" placeholder=" Enter email"
+                              formControlName="user_email" >
+                            <app-input-error [control]="addLogin.get('user_email')!"
+                              [MsgKey]="'Email'"></app-input-error>
+
+                          </div>
+                          <!-- <div class="form-group">
+                            <label>Passowrd</label>
+                            <div class="password-input" style=" width: 100%;">
+                              <input [type]="showPassword2 ? 'text' : 'password'" class="form-control"
+                                     name="user_password" formControlName="user_password"
+                                     style="background-image: none;     padding: 29px;"
+                                    />
+                              <i style="  float: right;
+                              margin-top: -37px;
+                              margin-right: 9px;
+                              color: azure;" class="password-toggle-icon fa"
+                                 [ngClass]="{'fa-eye-slash': !showPassword2, 'fa-eye': showPassword2}"
+                                 (click)="togglePasswordVisibility()"></i>
+                                 <app-input-error [control]="addLogin.get('user_password')!"
+                                 [MsgKey]="'Password'"></app-input-error>
+                          </div>
+                           
+                          </div> -->
+                        
+                        
+                          <!-- <div class="form-group">
+                            <label>Password</label>
+                     
+                              <input [type]="showPassword2 ? 'text' : 'password'" class="form-control"
+                                     name="user_password" formControlName="user_password"
+                                     style="    padding: 0px 55px 0px 24px;
+                                     background-image: none;"
+                                    />
+                                    <app-input-error [control]="addLogin.get('user_password')!"
+                                    [MsgKey]="'Password'"></app-input-error>
+                            
+                          
+                                 <div class="helpWhiteBox">
+                                  <i alt="show" class="fa fa-eye-slash eye-hide" style="font-size:15px;"  (click)="showPassword2 =!showPassword2" *ngIf="!showPassword2" ></i>
+                                <i alt="hide" class="fa fa-eye eye-show" style="font-size:15px;" (click)="showPassword2 =!showPassword2" *ngIf="showPassword2"></i>
+                                
+                                </div>
+                           
+                          </div> -->
+                        
+                        
+
+                          <div class="form-group">
+                            <label>Password</label><br>
+                            <div class="helpWhiteBox">
+                                <input [type]="showPassword2 ? 'text' : 'password'" class="form-control"
+                                       name="user_password" formControlName="user_password"
+                                       style=" padding: 0px 55px 0px 24px; background-image: none;"/>
+                                <i alt="show" class="fa fa-eye-slash eye-hide" style="font-size:15px;" (click)="showPassword2 =!showPassword2" *ngIf="!showPassword2"></i>
+                                <i alt="hide" class="fa fa-eye eye-show" style="font-size:15px;" (click)="showPassword2 =!showPassword2" *ngIf="showPassword2"></i>
+                            </div>
+                            <app-input-error [control]="addLogin.get('user_password')!" [MsgKey]="'Password'"></app-input-error>
+                        </div>
+
+
+                          <div class="d-flex align-items-center justify-content-between">
+                            <div class="blog-link ">
+                              <a routerLink="/forgot-password">Forgot Password?</a>
+                            </div>
+                            <div>
+                              New user ? <span><a style="color: blue;" [routerLink]="['/signup']">Sign-up</a></span>
+                            </div>
+                          </div>
+                          <div class="link mt-5 text-center">
+                            <button class="button-type-2 style-2"><span>Login</span></button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

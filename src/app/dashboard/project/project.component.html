@@ -1,0 +1,68 @@
+<div class="stricky-heade stricked-menu main-menu">
+  <div class="sticky-header__content"></div>
+</div>
+<div class="clear:both;"></div>
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Projects</li>
+        </ul>
+        <h1 class="title h2">Projects</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -40}'>01</div>
+            <div class="text-block Press-section">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Our <br>Projects </h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <section class="gallery-page pt-0 pb-0">
+                  <div class="row nisoz-masonary">
+                    <!-- <div class="col-xl-3 col-lg-3 col-md-6" *ngFor="let val of projectList; let i = index">
+                      <div  class="gallery-page__single">
+                        <a [href]="val.project_link" target="_blank">
+                          <img  [src]="val.prjct_img">
+                          <div class="gallery-page__icon">
+                            <span class="icon-plus"></span>
+                          </div>
+                        </a>
+                      </div>
+                    </div> -->
+
+
+                    <div  *ngFor="let val of projectList; let i = index" class="col-xl-3 col-lg-4 col-md-6">
+                      <div class="gallery-page__single">
+                          <!-- Check if the pressItem is an image or video -->
+                          <ng-container  >
+                              <!-- Image -->
+                              <img style="width: 100%; max-width: 100%; height: 200px;" [src]="val.prjct_img" alt="nisoz">
+                          </ng-container>
+                        
+                          <div class="gallery-page__icon">
+                              <!-- Assuming press_link is the href for the link -->
+                              <a class="" [href]="val.project_link" target="_blank"><span class="icon-plus"></span></a>
+                          </div>
+                      </div>
+                  </div>
+
+
+
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

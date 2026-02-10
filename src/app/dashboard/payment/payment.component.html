@@ -1,0 +1,173 @@
+<div class="active-dark-mode">
+    <div class=" breadcrum-area">
+        <div class="container">
+            <div class="breadcrumb">
+                <ul class="list-unstyled">
+                    <li><a routerLink="/">Home</a></li>
+                    <li class="active">Payment</li>
+                </ul>
+                <h1 class="title h2">Payment</h1>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<div class="main-container parallax-animation margin-top-0 active-dark-mode">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+                <div class="box-container">
+                    <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+
+                        <div class="text-block">
+                            <h3 class="box-title md" data-parallax='{"y": -80}'>Payment</h3>
+
+                            <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                                <div class="row">
+
+
+                                    <div class="col-xl-5 col-lg-7 offset-lg-2 wow fadeInUp animated"
+                                        data-wow-delay="300ms">
+                                        <div class="contact-form-box shadow-box mb-5">
+                                            <h3 class="title">Enter your Payment details</h3>
+                                            <!-- <div class="AllSizesdiv">
+
+<div class="SizeSelection Cardpayment">
+
+<div class="sizedata">
+<input type="radio" id="Debit" name="size" value="Small">
+<label class="TattoSize" for="small">Debit</label>
+</div>
+<div class="sizedata">
+<input type="radio" id="Credit" name="size" value="Medium">
+<label class="TattoSize" for="medium">Credit</label>
+</div>
+</div>
+
+
+
+</div> -->
+
+
+                                            <!-- <form method="POST" action="" class="axil-contact-form">
+                           
+                            <div class="form-group">
+                                <label>Full name on the card*</label>
+                                <input type="email" class="form-control" name="contact-email">
+                            </div>
+                            <div class="form-group">
+                                <label>Card Number*</label>
+                                <input type="text" class="form-control" name="contact-company">
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-12px">
+                            <div class="form-group">
+                                <label>MM*</label>
+                                <input type="email" class="form-control" name="contact-email">
+                            </div>
+                               <div class="form-group">
+                                <label>YY*</label>
+                                <input type="email" class="form-control" name="contact-email">
+                            </div>
+                             <div class="form-group">
+                                <label>CVV*</label>
+                                <input type="email" class="form-control" name="contact-email">
+                            </div>
+                          </div>
+                             <div class="link mt-5 text-center">
+                                  <a href="#" class="button-type-2 style-2"><span>Pay Now</span></a>
+                               </div>
+                        </form> -->
+
+
+
+                                            <form class="axil-contact-form" [formGroup]="paymentForm"
+                                                (ngSubmit)="pay()">
+
+                                                <!-- <div class="form-group">
+                                                    <label>Full Name</label>
+                                                    <input type="text" class="form-control" formControlName="name"
+                                                        placeholder="Name" />
+
+                                                    <app-input-error [control]="paymentForm.get('name')!"
+                                                        [MsgKey]="'Full Name'"></app-input-error>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Email</label>
+                                                    <input type="text" class="form-control" formControlName="email"
+                                                        placeholder="Email">
+                                                    <app-input-error [control]="paymentForm.get('email')!"
+                                                        [MsgKey]="'Email'"></app-input-error>
+
+                                                </div> -->
+
+                                                <div class="row">
+                                                    <label>Amount:</label>
+                                                    <p>${{this.amount}}</p>
+                                                    <!-- <input type="number" class="form-control" [value]="amount" formControlName="amount" readonly /> -->
+
+                                                    <!-- <app-input-error [control]="paymentForm.get('amount')!"
+                                                        [MsgKey]="'Amount'"></app-input-error> -->
+
+                                                </div>
+
+                                                <div class="stripe-card" ngxStripeCardGroup>
+
+
+                                                    <div class="stripe-element">
+                                                        <label
+                                                            style="color: rgb(239, 236, 236);     margin-bottom: 6px;">Card
+                                                            Number</label>
+                                                        <ngx-stripe-card-number
+                                                            [options]="cardOptions"></ngx-stripe-card-number>
+                                                    </div>
+
+                                                    <div fxLayout="row" fxLayoutGap="10px">
+                                                        <div class="w-full stripe-element">
+                                                            <label
+                                                                style="color: rgb(243, 236, 236);     margin-bottom: 6px;">Card
+                                                                Expiry</label>
+                                                            <ngx-stripe-card-expiry
+                                                                [options]="cardOptions"></ngx-stripe-card-expiry>
+                                                        </div>
+                                                        <div class="w-full stripe-element">
+                                                            <label
+                                                                style="color: rgb(247, 244, 244);     margin-bottom: 6px;">CVC</label>
+                                                            <ngx-stripe-card-cvc
+                                                                [options]="cardOptions"></ngx-stripe-card-cvc>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+
+                                                <button type="submit" style="    background-color: black;
+                            display: block;
+                            margin: auto;" class="button-type-2 style-2">Submit Payment</button>
+                                            </form>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>

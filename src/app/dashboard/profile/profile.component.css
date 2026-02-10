@@ -1,0 +1,74 @@
+.password-input-container {
+  position: relative;
+}
+
+.fa-eye-slash,
+.fa-eye {
+  position: absolute;
+  top: 45%;
+  right: 10px; /* Adjust the right position as needed */
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+i.fa {
+  position: absolute;
+  right: 24px;
+  top: 45%;
+  transform: translateY(-30%);
+}
+.carousel-container {
+  display: flex;
+  width: 65vw;
+  margin-bottom: 20px;
+}
+.custom-textarea {
+  color: white;
+  background-color: black;
+  border: none; /* Remove default border */
+  resize: none; /* Disable resizing */
+  overflow-y: auto; /* Enable vertical scrollbar */
+  padding: 0px 0px 34px 15px;
+}
+
+/* Custom scrollbar */
+.custom-textarea::-webkit-scrollbar {
+  width: 12px;
+}
+
+.custom-textarea::-webkit-scrollbar-thumb {
+  background-color: white;
+  border-radius: 10px;
+}
+
+.custom-textarea::-webkit-scrollbar-track {
+  background-color: black;
+}
+.event-container .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.event-container .col-md-4 {
+  flex: 1 0 33%; /* Adjust the width as needed */
+  display: flex;
+}
+
+.event-container .col-md-4 .portfolio-one__hover-bottom {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-container .col-md-4 .portfolio-one__hover-bottom .post-meta {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.event-image-container img {
+  height: 200px; 
+  width: 100%;
+  display: block;
+}

@@ -1,0 +1,75 @@
+<div class="active-dark-mode">
+    <div class=" breadcrum-area">
+        <div class="container">
+            <div class="breadcrumb">
+                <ul class="list-unstyled">
+                    <li><a routerLink="/">Home</a></li>
+                    <li class="active">Press</li>
+                </ul>
+                <h1 class="title h2">Press</h1>
+            </div>
+        </div>
+       
+    </div> </div>
+    
+    
+    
+
+ <div class="main-container parallax-animation margin-top-0">
+   
+   <div class="container">
+         <div class="row">
+             <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+                   <div class="box-container">
+                   <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+                <div class="number " data-parallax='{"y": -80}'>01</div>
+                        <div class="text-block Press-section">
+                             <h3 class="box-title md" data-parallax='{"y": -80}'>PRESS <br> </h3>
+                             
+                    <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                 <!-- Gallery Start -->
+                 <section class="gallery-page pt-0 pb-0">
+                    <div class="row nisoz-masonary">
+                        <!-- gallery-item-start -->
+                        <!-- Loop through each item in pressList -->
+                        <div *ngFor="let pressItem of pressList" class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="gallery-page__single">
+                                <!-- Check if the pressItem is an image or video -->
+                                <ng-container *ngIf="isImage(pressItem.press_assets)" >
+                                    <!-- Image -->
+                                    <img style="width: 100%; max-width: 100%; height: 200px;" [src]="pressItem.press_assets" alt="nisoz">
+                                </ng-container>
+                                <ng-container *ngIf="isVideo(pressItem.press_assets)">
+                                    <!-- Video -->
+                                    <video controls >
+                                        <source [src]="pressItem.press_assets" type="video/mp4">
+                                    </video>
+                                </ng-container>
+                                <div class="gallery-page__icon">
+                                    <!-- Assuming press_link is the href for the link -->
+                                    <a class="" [href]="pressItem.press_link" target="_blank"><span class="icon-plus"></span></a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- gallery-item-end -->
+                    </div>
+                </section>
+                
+    <!-- Gallery End -->
+                    </div>
+                    
+                     
+                    
+                    
+                    
+                        </div>
+                   </div>
+                   </div>
+            
+                   
+             
+             </div>
+         </div>
+   </div>
+</div>	

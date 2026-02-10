@@ -1,0 +1,73 @@
+/* Add this to your CSS file */
+.event-image-container img {
+    height: 200px; 
+    width: 100%;
+    display: block;
+  }
+  /* .carousel-container {
+    display: flex;
+  
+    width: 70vw;
+  margin-bottom: 20px;
+  }
+  .containerimg {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .blog-one__img-boximg {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .gallery-page__singleimg {
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .blog-one__imgimg {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+  } */
+  
+  
+  
+  /* .event-image-container img {
+  position:relative
+  } */
+  
+   /* .image-container {
+    position: relative;
+    display: inline-block;
+  } */
+  
+  .overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+  }
+  
+  .icon {
+    font-size: 50px; 
+    color: white;
+  }
+  .centered-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* background-color: rgba(255, 255, 255, 0.9); Adjust as needed */
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Adjust as needed */
+    z-index: 1000; /* Ensure the modal is on top of other elements */
+  }
+  .blurred-image {
+    transition: filter 0.3s ease; /* Add a smooth transition effect */
+  }
+  
+  /* Add other styles as needed */
+  

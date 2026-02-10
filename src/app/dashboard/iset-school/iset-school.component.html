@@ -1,0 +1,108 @@
+<!-- <div class="page-wrapper"> -->
+  <div class="clear:both;"></div>
+  <div class="active-dark-mode">
+    <div class=" breadcrum-area">
+      <div class="container">
+        <div class="breadcrumb">
+          <ul class="list-unstyled">
+            <li><a routerLink="/">Home</a></li>
+            <li class="active">ISET School</li>
+          </ul>
+          <h1 class="title h2">ISET School</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main-container parallax-animation margin-top-0">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+          <div class="box-container">
+            <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+              <div class="text-block" style="background-color: black; width: unset;">
+                <h3 class="box-title md" data-parallax='{"y": -80}'>ISET <br> School</h3>
+                <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="tab portfolio-two__filter post-filter has-dynamic-filters-counter list-unstyled">
+                        <a (click)="setTabIndex(0)" class="tablinks" [class.active]="tabIndex === 0"><span
+                            class="filter-text">Events</span></a>
+                        <a (click)="setTabIndex(1)" class="tablinks" [class.active]="tabIndex === 1"><span
+                            class="filter-text">Image Gallery</span></a>
+                        <a (click)="setTabIndex(2)" class="tablinks" [class.active]="tabIndex === 2"><span
+                            class="filter-text">Video Gallery</span></a>
+                        <a (click)="setTabIndex(3)" class="tablinks" [class.active]="tabIndex === 3"><span
+                            class="filter-text">My Profile</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div *ngIf="tabIndex==0">
+                    <!-- Event -->
+                    <app-events></app-events>
+                  </div>
+
+                  <!-- Image -->
+                  <div *ngIf="tabIndex==1">
+                    <app-images></app-images>
+                  </div>
+
+                  <!-- Video -->
+                  <div *ngIf="tabIndex==2">
+                    <app-videos></app-videos>
+                  </div>
+
+
+                  <!--My profile -->
+                  <div *ngIf="tabIndex==3">
+                    <!-- <section  class="gallery-page chng  tabcontent brand" > -->
+                    <!-- </section> -->
+                    <app-profile></app-profile>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="demo-modal" class="modal">
+    <div class="modal__content">
+      <h1>This Content is paid</h1>
+
+      <p>
+        You need to pay 5$ to view this image!
+      </p>
+
+      <a href="payment.html" class="nisoz-btn">
+        <span class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span><span
+          class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span>
+        <span class="nisoz-btn__text">Pay Now</span>
+      </a>
+
+      <a href="#" class="modal__close">&times;</a>
+    </div>
+  </div>
+
+
+  <div id="demo-modal1" class="modal">
+    <div class="modal__content">
+      <h1>This Content is paid</h1>
+
+      <p>
+        You need to pay 10$ to view this Video!
+      </p>
+
+      <a href="payment.html" class="nisoz-btn">
+        <span class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span><span
+          class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span>
+        <span class="nisoz-btn__text">Pay Now</span>
+      </a>
+
+      <a href="#" class="modal__close">&times;</a>
+    </div>
+  </div>
+
+<!-- </div> -->

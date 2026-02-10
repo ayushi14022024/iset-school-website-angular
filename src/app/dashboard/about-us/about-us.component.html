@@ -1,0 +1,102 @@
+
+
+
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">About Us</li>
+        </ul>
+        <h1 class="title h2">About Us</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-container parallax-animation">
+
+  <div class="container">
+    <div class="row" #elementToFocus tabindex="-1">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="scroll-down lg">
+            <img src="img/scroll_down_lg.png" alt="">
+          </div>
+          <div class="box-type-5 box-item" id="team" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -80}'>01</div>
+            <div class="image" data-parallax='{"y": -20}'>
+              <div class="bg" style="background-image: url(images/about-1.jpg)"></div>
+              <div class="Custom-divs">
+                <div class="insta">
+                  <span><i class="fa-brands fa-instagram"></i></span>
+                  <h5>20K</h5>
+                  <h6>Followers</h6>
+                </div>
+              </div>
+              <div class="Custom-divs two">
+                <div class="insta">
+                  <span><i class="fa-brands fa-tiktok"></i></span>
+                  <h5>30K</h5>
+                  <h6>Followers</h6>
+                </div>
+              </div>
+              <div class="Custom-divs three">
+                <div class="insta">
+                  <span><i class="fa-brands fa-twitter"></i></span>
+                  <h5>10K</h5>
+                  <h6>Followers</h6>
+                </div>
+              </div>
+            </div>
+            <div class="square-box bg-sq4 lg" data-parallax='{"y": -50}'></div>
+            <div class="text-block-team" data-parallax='{"y": -60}'>
+              <h2 class="box-title lg">ISET<br> Agency</h2>
+              <div class="box-text">
+                <p>{{this.dataagency?.description}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="feature-three">
+  <div class="container">
+    <div class="box-type-2 box-item mb-2" data-parallax='{"y": -80}'>
+      <div class="number color-black" data-parallax='{"y": -80}'>02</div>
+      <h2 class="box-title lg Right">Meet <br> Our Team</h2>
+      <div *ngFor="let member of aboutList; let i = index">
+        <div *ngIf="i % 2 === 0" class="box-type-5 box-item Small" id="team" data-parallax='{"y": -80}'>
+          <div class="image" data-parallax='{"y": -20}'>
+            <img [src]="member.member_pic[0]" alt="{{ member.member_name }}" class="bg">
+          </div>
+          <div class="text-block-team" data-parallax='{"y": -60}'>
+            <h2 class="box-title lg Small">{{ member.member_name }}</h2>
+            <div class="team-position" style="word-wrap: break-word !important">{{ member.designation }}</div>
+            <div class="box-text Small">
+              <p style="word-wrap: break-word !important">{{ member.about_member }}</p>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="i % 2 !== 0" class="box-type-5 box-item Small Left-padding" id="team" data-parallax='{"y": -80}'>
+          <div class="text-block-team Left-padding-0" data-parallax='{"y": -60}'>
+            <h2 class="box-title lg Small"> <br> {{ member.member_name }}</h2>
+            <div class="team-position padding-left-0" style="word-wrap: break-word !important">{{ member.designation }}
+            </div>
+            <div class="box-text Small Right">
+              <p style="  word-wrap: break-word;
+  overflow-wrap: break-word;">{{ member.about_member }} </p>
+            </div>
+          </div>
+          <div class="image" data-parallax='{"y": -20}'>
+            <img [src]="member.member_pic[0]" alt="{{ member.member_name }}" class="bg">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

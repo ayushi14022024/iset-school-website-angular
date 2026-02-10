@@ -1,0 +1,305 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+
+<div class="container" >
+  <div class="row">
+    <div class="col-md-12">
+      <div class="section-title text-center mb-5">
+        <h5 class="section-title__tagline">My Profile</h5>
+        <h2 class="section-title__title">Profile Details</h2>
+      </div><!-- section-title -->
+    </div>
+  </div>
+  <div class="container">
+    <div class="row justify-content-center width-800">
+      <div class="col-5 main d-flex justify-content-between width-100">
+        <ul class="nav nav-pills" id="myTab" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" (click)="setTabIndex(0)" role="tab" aria-controls="intro"
+              aria-selected="true">Profile<i class="fa-solid fa-chevron-right"></i></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" role="tab" (click)="setTabIndex(1)" aria-controls="sites"
+              aria-selected="false" (click)="onEdit(profileInfo)">Edit Profile<i
+                class="fa-solid fa-chevron-right"></i></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" (click)="setTabIndex(2)" role="tab" aria-controls="interests1"
+              aria-selected="false">Change Password<i class="fa-solid fa-chevron-right"></i></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="tab" role="tab" (click)="setTabIndex(3)" aria-controls="likes"
+              aria-selected="false">Events<i class="fa-solid fa-chevron-right"></i></a>
+          </li>
+          <!-- <li class="nav-item">
+            <a class="nav-link" id="interests-tab" data-toggle="tab" href="#interests" role="tab"
+              aria-controls="interests" aria-selected="false">Payments<i class="fa-solid fa-chevron-right"></i></a>
+          </li> -->
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <!-- Profile -->
+          <div class="tab-pane  show active" *ngIf="tabIndex==0">
+            <div class="signin-page-1" style="margin-right: 69px;">
+              <form class="signin-form-page profile-page">
+                <div class="signin-head">
+                  <h2>Personal Information</h2>
+                </div>
+                <div class="detail-grid-1 profile">
+                  <div class="form-group p-information pb-0">
+                    <label>Name</label>
+                    <span>{{profileInfo?.user_name}} </span>
+                  </div>
+                  <div class="form-group p-information pb-0">
+                    <label>Password</label>
+                    <span>**********</span>
+                  </div>
+                  <div class="form-group p-information">
+                    <label>Contact</label>
+                    <span>{{profileInfo?.mobile_no}} </span>
+
+                  </div>
+                  <div class="form-group p-information">
+                    <label>Address</label>
+                    <!-- <span>{{profileInfo?.address}} </span> -->
+                    <textarea class="ttm-meta-line custom-textarea" readonly>{{profileInfo?.address}}</textarea>
+
+
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+
+          <!--Edit Profile -->
+          <div class="tab-pane show active" *ngIf="tabIndex==1">
+            <div class="signin-page-1">
+              <form class="signin-form-page profile-page active-dark-mode">
+                <div class="signin-head">
+                  <h2>Edit Profile</h2>
+                </div>
+                <div class=" profile contact-form-box shadow-box mb-5">
+                  <form [formGroup]="updateForm" (ngSubmit)="onSubmit()" class="axil-contact-form">
+                    <div class="form-group p-information pb-0 pt-0">
+                      <label>Name</label>
+                      <input type="text" class="form-control" formControlName="user_name"
+                        oninput="event.target.value = event.target.value.replace(/[^a-zA-Z ]*/g,'');"
+                        oninput="onlyfirstcapitalLetter(this)">
+                      <app-input-error [control]="updateForm.get('user_name')!" [MsgKey]="'Name'"></app-input-error>
+                    </div>
+                    <div class="form-group p-information pb-0 pt-0">
+                      <label>Contact</label>
+                      <input type="text" class="form-control" onkeydown="if(event.key==='.'){event.preventDefault();}"
+                        onkeydown="if(event.key==='.'){event.preventDefault();}"
+                        oninput="event.target.value = event.target.value.replace(/[^0-9-]*/g,'');"
+                        formControlName="mobile_no">
+                      <app-input-error [control]="updateForm.get('mobile_no')!"
+                        [MsgKey]="'Mobile Number'"></app-input-error>
+
+                    </div>
+                    <div class="form-group p-information pt-0">
+                      <label>Address</label>
+                      <input type="text" class="form-control" oninput="onlyfirstcapitalLetter(this)"
+                        formControlName="address">
+                      <app-input-error [control]="updateForm.get('address')!" [MsgKey]="'Address'"></app-input-error>
+
+                    </div>
+
+                    <div class="link mt-5 text-center">
+                      <button  class="button-type-2 style-2"><span>Submit</span></button>
+                    </div>
+                  </form>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tab-pane show active" *ngIf="tabIndex==2">
+            <div class="signin-page-1">
+              <form class="signin-form-page profile-page active-dark-mode">
+                <div class="signin-head">
+                  <h2>Change Password</h2>
+                </div>
+                <div class=" profile contact-form-box shadow-box mb-5">
+                  <form class="axil-contact-form" [formGroup]="changePasswordForm" (ngSubmit)="onSubmitPassword()">
+                    <div class="form-group">
+                      <label>Old Password*</label>
+                     
+                      <div class="password-input-container">
+                      <input [type]="showPassword1 ? 'text' : 'password'" class="form-control" placeholder="Enter Old Password" name="old_password"
+                      formControlName="old_password"  [ngClass]="{ 'is-invalid': submitted && f['old_password'].errors }"/>
+                     <i alt="show" class="fa fa-eye-slash eye-hide"
+                      style="font-size:15px;color:rgb(231, 219, 219); margin-right: 9px;" (click)="showPassword1 =!showPassword1"
+                      *ngIf="!showPassword1"></i>
+                    <i alt="hide" class="fa fa-eye eye-show" style="font-size:15px;color:rgb(232, 223, 223);    margin-right: 9px;  "
+                      (click)="showPassword1 =!showPassword1" *ngIf="showPassword1"></i>
+                      </div>
+                      <div *ngIf="submitted && f['old_password'].errors" class="invalid-feedback">
+                        <div *ngIf="f['old_password'].errors['required']">Old Password is required</div>
+                    </div>
+                 
+                    
+                    </div>
+                    <div class="form-group p-information pb-0 pt-0">
+                      <label>New Password*</label>
+                      <!-- <div class="">
+                        <input type="password" class="form-control" formControlName="new_password">
+                        <app-input-error [control]="changePasswordForm.get('new_password')!"
+                          [MsgKey]="'New Password'"></app-input-error>
+
+                      </div> -->
+                      <div class="password-input-container">
+                      <input [type]="showPassword2 ? 'text' : 'password'" class="form-control" placeholder="Enter New Password" name="new_password"
+                      formControlName="new_password"  [ngClass]="{ 'is-invalid': submitted && f['new_password'].errors }"/>
+                      <i alt="show" class="fa fa-eye-slash eye-hide"   style="font-size:15px;color:rgb(231, 219, 219);    margin-right: 9px;"  (click)="showPassword2 =!showPassword2" *ngIf="!showPassword2" ></i>
+                      <i alt="hide" class="fa fa-eye eye-show"   style="font-size:15px;color:rgb(231, 219, 219);    margin-right: 9px;" (click)="showPassword2 =!showPassword2" *ngIf="showPassword2"></i>
+                      </div>
+                      <div *ngIf="submitted && f['new_password'].errors" class="invalid-feedback">
+                          <div *ngIf="f['new_password'].errors['required']">New Password is required</div>
+                             <div *ngIf="f['new_password'].errors['maxlength']">New Password should be between 6-15 characters.</div>
+                          <div *ngIf="f['new_password'].errors['pattern']">New Password should be min 8 & max 15 of characters
+                              that include one upper case, one lower case , one 
+                              numeral & one special character.</div>
+                          
+                    </div>
+                    </div>
+                    <div class="form-group ">
+                      <label>Confirm Password*</label>
+                      <!-- <div class="">
+                        <input type="password" class="form-control" formControlName="confirm_password">
+                        <app-input-error [control]="changePasswordForm.get('confirm_password')!"
+                          [MsgKey]="'Confirm Password'"></app-input-error>
+
+                      </div> -->
+                      <div class="password-input-container">
+                      <input [type]="showPassword3 ? 'text' : 'password'" placeholder="Enter Confirm Password" class="form-control" name="confirm_password"
+                      formControlName="confirm_password" [ngClass]="{ 'is-invalid': submitted && f['confirm_password'].errors }"/>
+                      <i alt="show" class="fa fa-eye-slash eye-hide"  style="font-size:15px;color:rgb(231, 219, 219);    margin-right: 9px;"  (click)="showPassword3 =!showPassword3" *ngIf="!showPassword3" ></i>
+                      <i alt="hide" class="fa fa-eye eye-show"   style="font-size:15px;color:rgb(231, 219, 219);    margin-right: 9px;" (click)="showPassword3 =!showPassword3" *ngIf="showPassword3"></i>
+                      </div>
+                      <div *ngIf="submitted && f['confirm_password'].errors" class="invalid-feedback">
+                        <div *ngIf="f['confirm_password'].errors['required']">Confirm Password is required</div>
+                        <div *ngIf="f['confirm_password'].errors['mustMatch']">Confirm Password should match with New Password</div>
+                    </div>
+                    </div>
+                    <div class="link mt-5 text-center">
+                      <button  class="button-type-2 style-2"><span>Submit</span></button>
+                    </div>
+                  </form>
+                </div>
+              </form>
+            </div>
+          </div>
+
+
+
+          <!-- Event Details -->
+          <div class="tab-pane show active" *ngIf="tabIndex==3" aria-labelledby="likes-tab">
+            <div class="signin-page-1">
+              <form class="signin-form-page profile-page">
+                <div class="signin-head">
+                  <h2>Events Details</h2>
+                </div>
+                <div class="event-container">
+                  <ng-container *ngIf="BookeventInfo && BookeventInfo.length > 0; else noEvent">
+                    <div class="row" >
+                      <div class="col-md-4"  *ngFor="let val of BookeventInfo">
+                        <div class="portfolio-one__hover-bottom" style="    margin-bottom: 12px;
+                        ">
+                          <div class="portfolio-one__cats">Event</div>
+                          <h3 class="portfolio-one__title">{{ val.event_id.title }}</h3>
+                          <div class="post-meta">
+                            <span class="ttm-meta-line">{{ val.event_id.event_date | date }}</span>
+                            <span class="ttm-meta-line">{{ val.event_id.event_time }}</span>
+                            <span class="ttm-meta-line">{{ val.event_id.event_address }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-template #noEvent>
+                    <div class="col-md-12 d-flex justify-content-center align-items-center mt-5">
+                      <p>You have not booked any events.</p>
+                    </div>
+                  </ng-template>
+                </div>
+                
+              </form>
+            </div>
+          </div>
+
+          <!-- Payment -->
+
+          <div class="tab-pane fade" role="tabpanel" aria-labelledby="interests-tab">
+            <div class="signin-page-1">
+
+
+              <form class="signin-form-page profile-page">
+
+                <div class="signin-head">
+                  <h2> My Payments</h2>
+
+                </div>
+
+                <div class="book-event-grid">
+                  <div class="portfolio-one__hover-bottom">
+                    <div class="portfolio-one__cats"><a href="#">Image-1</a></div>
+                    <h3 class="portfolio-one__title"><a href="#">Paid 5$</a></h3>
+                    <div class="post-meta">
+                      <span class="ttm-meta-line">March 30th, 2024</span>
+                      <span class="ttm-meta-line">8:00 PM</span>
+
+
+                    </div>
+
+
+                  </div>
+
+
+                  <div class="portfolio-one__hover-bottom">
+                    <div class="portfolio-one__cats"><a href="#">Video-1</a></div>
+                    <h3 class="portfolio-one__title"><a href="#">Paid 7$</a></h3>
+                    <div class="post-meta">
+                      <span class="ttm-meta-line">March 30th, 2024</span>
+                      <span class="ttm-meta-line">8:00 PM</span>
+
+
+                    </div>
+
+
+                  </div>
+
+                  <div class="portfolio-one__hover-bottom">
+                    <div class="portfolio-one__cats"><a href="#">Image-2</a></div>
+                    <h3 class="portfolio-one__title"><a href="#">Paid 5$</a></h3>
+                    <div class="post-meta">
+                      <span class="ttm-meta-line">March 30th, 2024</span>
+                      <span class="ttm-meta-line">8:00 PM</span>
+
+
+                    </div>
+
+
+                  </div>
+
+                  <div class="portfolio-one__hover-bottom">
+                    <div class="portfolio-one__cats"><a href="#">Video-2</a></div>
+                    <h3 class="portfolio-one__title"><a href="#">Paid 7$</a></h3>
+                    <div class="post-meta">
+                      <span class="ttm-meta-line">March 30th, 2024</span>
+                      <span class="ttm-meta-line">8:00 PM</span>
+
+
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

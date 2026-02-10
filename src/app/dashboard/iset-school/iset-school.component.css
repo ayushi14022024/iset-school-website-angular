@@ -1,0 +1,33 @@
+/* Add this to your CSS file */
+.event-image-container img {
+    height: 200px; /* Allow the image to adjust its height */
+    width: 100%; /* Ensure images take 100% width of their container */
+    display: block;
+}
+.carousel-container {
+    display: flex;
+
+    width: 70vw;
+ margin-bottom: 20px;
+  }
+  .containerimg {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .blog-one__img-boximg {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .gallery-page__singleimg {
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .blog-one__imgimg {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+  }
+ 

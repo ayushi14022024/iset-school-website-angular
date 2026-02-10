@@ -1,0 +1,41 @@
+/* Add this to your CSS file */
+
+.item {
+  margin-bottom: 20px; /* Add margin between each event item */
+}
+
+.blog-one__single {
+  margin-bottom: 20px; /* Add margin between each event item */
+}
+
+.blog-one__single-2 {
+  margin-bottom: 20px; /* Add margin between each event item */
+}
+
+.blog-one__img {
+  height: 200px; /* Set a fixed height for the event images */
+  width: 100%;
+  display: block;
+  overflow: hidden; /* Hide any overflow content */
+}
+
+.blog-one__content {
+  padding: 20px; /* Add padding around the event content */
+}
+
+.carousel-container {
+  display: flex;
+  flex-wrap: wrap; /* Enable wrapping for flex items */
+  justify-content: center; /* Center align flex items horizontally */
+  width: 100%; /* Set width to 100% to ensure responsiveness */
+}
+
+.containerimg {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) { .container_data { width: 730px; } }
+/* @media (min-width: 992px) { .container { width: 964px; } } */
+/* @media (min-width: 992px) { .container { width: 870px; } } */
+@media (min-width: 1200px) { .container_data { width: 1255px; } }

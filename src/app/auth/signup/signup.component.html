@@ -1,0 +1,137 @@
+
+
+<div class="clear:both;"></div>
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Signup</li>
+        </ul>
+        <h1 class="title h2">Signup</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-container parallax-animation margin-top-0  active-dark-mode">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="text-block">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Signup</h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row">
+                  <div class="col-xl-5 col-lg-7 offset-lg-2 wow fadeInUp animated" data-wow-delay="300ms">
+                    <div class="contact-form-box shadow-box mb-5">
+                      <form [formGroup]="addForm" (ngSubmit)="onSubmit()" class="axil-contact-form">
+                        <div class="form-group">
+                          <label>Name</label>
+                          <input type="text" class="form-control" formControlName="user_name"
+                            oninput="event.target.value = event.target.value.replace(/[^a-zA-Z ]*/g,'');" autofocus>
+                          <app-input-error [control]="addForm.get('user_name')!" [MsgKey]="'Name'"></app-input-error>
+                        </div>
+                        <div class="form-group">
+                          <label>Mobile Number</label>
+                          <input type="text" class="form-control"
+                          
+                            onkeydown="if(event.key==='.'){event.preventDefault();}" formControlName="mobile_no"  
+                            oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');">
+                          <app-input-error [control]="addForm.get('mobile_no')!" [MsgKey]="'Mobile Number'"
+                            [minLength]="'6-15'" [maxLength]="'6-15'" [digitsOrCharMsg]="'digits!'"></app-input-error>
+
+                        </div>
+                    
+                        <div class="form-group">
+                          <label>Email</label>
+                          <input type="text" class="form-control" formControlName="user_email">
+                          <app-input-error [control]="addForm.get('user_email')!" [MsgKey]="' Email'"></app-input-error>
+                        </div>
+                        <div class="form-group">
+                          <label>Password</label>
+                          <div class="password-input" style=" width: 100%;">
+                              <input [type]="showPassword2 ? 'text' : 'password'" class="form-control"
+                                     name="user_password" formControlName="user_password"
+                                     style="background-image: none;     padding: 29px;"
+                                     [ngClass]="{ 'is-invalid': submitted && f['user_password'].errors }" />
+                              <i style="    float: right;
+                              margin-top: -37px;
+                              margin-right: 9px;
+                              color: azure;" class="password-toggle-icon fa"
+                                 [ngClass]="{'fa-eye-slash': !showPassword2, 'fa-eye': showPassword2}"
+                                 (click)="togglePasswordVisibility()"></i>
+                              <div *ngIf="submitted && f['user_password'].errors" class="invalid-feedback">
+                                  <div *ngIf="f['user_password'].errors['required']">Password is required</div>
+                                  <div *ngIf="f['user_password'].errors['maxlength']">Password should be between 6-15 characters.</div>
+                                  <div *ngIf="f['user_password'].errors['pattern']">Password should be min 8 & max 15 characters and include
+                                      at least one uppercase letter, one lowercase letter, one numeral, and one special character.
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      
+                        <div class="d-flex align-items-center justify-content-between">
+                          <div>
+                            <input type="checkbox" formControlName="agreedToTerms" id="agreedToTerms">
+                            <!-- <label style="margin-left: 12px;">I accept company <a style="color: blue;"
+                                routerLink="/signup/privacy-policy">privacy
+                                policy.</a></label> -->
+                             
+                               <label style="margin-left: 12px;">
+                                I accept company 
+                                <a style="color: blue;" (click)="togglePrivacyPolicy()">
+                                  privacy policy.
+                                </a>
+                              </label>
+                            <app-input-error [control]="addForm.get('agreedToTerms')!"
+                              [MsgKey]="'I accept company privacy policy'"></app-input-error>
+
+                          </div>
+                          <div>
+                            <span>Already a user ? <a style="color: blue;" routerLink="/login">Login</a></span>
+                          </div>
+
+                        </div>
+
+<div  *ngIf="privacypolicy">
+ <!-- <div>
+    <button class="close-button" (click)="back()">  <i class="fas fa-times"></i></button>
+  </div>   -->
+  <div class="col-xl-12 col-lg-12">
+    <div class="blog-details__content">
+      <h3 class="blog-details__title">{{this.data?.title}}</h3><!-- details-tiele -->
+      <p class="blog-details__text">
+        {{this.data?.description}}
+      </p>
+    </div>
+  </div>
+  
+</div>
+                        <div class="link mt-5 text-center">
+                          <button type="submit" class="button-type-2 style-2">Signup</button>
+                        </div>
+                      </form>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+
+
+
+
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>

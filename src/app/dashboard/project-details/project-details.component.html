@@ -1,0 +1,287 @@
+<div class="stricky-heade stricked-menu main-menu">
+  <div class="sticky-header__content"></div>
+</div>
+<div class="clear:both;"></div>
+
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">{{projectData?.name}}</li>
+        </ul>
+        <h1 class="title h2">{{projectData?.name}}</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+    
+<div class="main-container parallax-animation margin-top-0">
+       
+  <div class="container">
+      <div class="row">
+        <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+            <div class="box-container">
+            <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+              <div class="number " data-parallax='{"y": -80}'>01</div>
+               <div class="text-block client-section">
+                  <h3 class="box-title md" data-parallax='{"y": -80}'>{{projectData.name}} </h3>
+                  
+                   <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                    <div class="row">
+               <div class="col-lg-6 wow fadeInUp animated" data-wow-delay="300ms">
+                   <div class="team-details__image">
+                       <img style="height: 230px; width: 400px;" [src]="projectData?.prjct_img" alt="nisoz" >
+                   </div><!-- /.team-image -->
+               </div>
+               <div class="col-lg-6 wow fadeInUp animated" data-wow-delay="400ms">
+                   <div class="team-details__content">
+                       <h3 class="team-details__title"><span>{{projectData.title}} </span></h3><!-- /.team-name -->
+       
+         
+                       <div class="team-details__social">
+                           <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+                           <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                           <a href="https://www.pinterest.com/"><i class="fab fa-pinterest-p"></i></a>
+                           <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                       </div><!-- /.team-social -->
+                       <!-- <p class="team-details__text">
+                        {{projectData.content.substring(0, 500)}}  <p>        -->
+
+                     
+                     
+                   </div><!-- /.team-details-content -->
+               </div>
+           </div>
+   
+   <div class="row">
+               <div class="col-lg-12 wow fadeInUp animated" data-wow-delay="300ms">
+     
+     <p class="team-details__text">
+  {{projectData.content}} </p>       <!-- last k 150 charecter -->
+
+     
+     
+
+
+                       
+    </div>
+     </div>
+   
+ 
+  <section class="epk">
+ 
+<!-- <div class="row">
+
+ <div class="col-lg-4 wow fadeInUp animated" data-wow-delay="300ms">
+    <div class="services-details__document">
+                           <div class="services-details__document__icon"><span class="icon-pdf-file"></span></div>
+                           <h3 class="services-details__document__title"><a href="https://www.isetagency.com/_files/ugd/a25fc8_1f1aa6b62e0b408aa0b4f520533b1016.pdf">Press Kit</a></h3>
+                           <p class="services-details__document__text">3.9KB</p>
+                       </div>
+          </div>
+
+             
+    
+          
+         
+    
+     </div> -->
+    
+    
+     
+     </section>
+    
+      </div>
+     </div>
+     </div>
+   
+   
+   
+                   </div>
+       
+       
+            
+        
+        </div>
+      </div>
+  </div>
+</div>		 
+
+
+<!-- marketing vedios -->
+
+<div *ngIf="projectData?.marketing_videos.length!==0" class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -80}'>02</div>
+            <div class="text-block client-section">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Marketing <br>Videos</h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-3" *ngFor="let video of projectData?.marketing_videos; let i = index">
+                    <video width="100%" height="300" controls>
+                      <source [src]="video" type="video/mp4">
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div *ngIf="projectData?.pressLink.length!==0 && projectData?.pressAssts.length!==0" class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -80}'>03</div>
+            <div class="text-block client-section">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Press</h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row nisoz-masonary">
+                  <!-- Press assets start -->
+                  <div class="col-xl-4 col-lg-4 col-md-6" *ngFor="let asset of projectData?.pressAssts; let i = index">
+                    <div class="gallery-page__single">
+                      <!-- Check if the asset is an image -->
+                      <ng-container *ngIf="isImage(asset)">
+                        <img [src]="asset" alt="nisoz">
+                      </ng-container>
+                      <!-- Check if the asset is a video -->
+                      <ng-container *ngIf="isVideo(asset)">
+                        <video width="100%" controls>
+                          <source [src]="asset" type="video/mp4">
+                          Your browser does not support the video tag.
+                        </video>
+                      </ng-container>
+                      <div class="gallery-page__icon">
+                        <a href="{{ projectData?.pressLink[i] }}" target="_blank"><span class="icon-plus"></span></a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Press assets end -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+      
+  <div *ngIf="projectData?.to_date && projectData?.from_date && projectData?.imgtitle && projectData?.images  "  class="main-container parallax-animation margin-top-0">
+  
+  <div class="container">
+      <div class="row">
+        <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+            <div class="box-container">
+            <div class="box-type-4 box-item pt-5" id="awards" data-parallax='{"y": -80}'>
+             
+               <div class="text-block client-section">
+                  <h3 class="box-title md" data-parallax='{"y": -80}'>social media <br>by iset </h3>
+          <h2 class="section-title__title">{{projectData?.imgtitle}}</h2>
+         <h5 class="section-title__tagline">({{projectData?.to_date.substring(0, 10)}} -{{projectData?.from_date.substring(0, 10)}}) </h5>
+        </div> 
+        
+ 
+          <div class="sm-box-wrap" data-parallax='{"y": -60}' >
+     
+            <!-- <div class="gallery-page__carousel nisoz-owl__dots nisoz-owl__carousel owl-theme owl-carousel" data-owl-options='{
+              "items": 4,
+              "margin": 10,
+              "smartSpeed": 700,
+              "loop":true,
+              "autoplay": true,
+              "nav":false,
+              "dots":true,
+              "navText": ["<span class=\"icon-left-arrow\"></span>","<span class=\"icon-right-arrow\"></span>"],
+              "responsive":{
+                  "0":{
+                      "items":1,
+                      "margin": 0
+                  },
+                  "600":{
+                      "items": 2
+                  },
+                  "992":{
+                      "items": 3
+                  },
+                  "1200":{
+                      "items": 4
+                  }
+              }
+              }'>
+                  
+                      <div class="item">
+                          <div class="gallery-page__single">
+                              <img src="images/client/insta1.webp" alt="nisoz">
+                              <div class="gallery-page__icon">
+                                  <a class="img-popup" href="images/client/insta1.webp"><span class="icon-plus"></span></a>
+                              </div>
+                          </div>
+                      </div>
+                    
+                    
+                   
+                   
+                  </div>		 -->
+        
+       
+       
+                  <owl-carousel-o  [options]="imageOptions" class="event-image-container ">
+                   <ng-container *ngFor="let slide of  projectData?.images" class="item">
+                     <ng-template carouselSlide >
+                       <div  class="image-container gallery-page__single" style="width: 330px; margin-top: 20px;">
+                         <img [src]="slide" class="gallery-image">
+                         <!-- <div class="overlay" (click)="openImageGallery(slide)">
+                           <span class="icon">+</span>
+                         </div> -->
+                         <div class="gallery-page__icon">
+                          <a class="img-popup" href={{slide}}><span class="icon-plus"></span></a>
+                      </div>
+                       </div>
+                      
+                     </ng-template>
+                   </ng-container>
+                 </owl-carousel-o>
+           
+             </div>
+      
+    
+     </div>
+   
+   
+   
+                   </div>
+       
+       
+            
+        
+        </div>
+      </div>
+  </div>
+</div>	

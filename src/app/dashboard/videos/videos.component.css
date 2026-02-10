@@ -1,0 +1,72 @@
+/* Add this to your CSS file */
+.event-image-container img {
+    height: 200px; /* Allow the image to adjust its height */
+    width: 100%; /* Ensure images take 100% width of their container */
+    display: block;
+}
+.carousel-container {
+    display: flex;
+
+    width: 70vw;
+ margin-bottom: 20px;
+  }
+  .containerimg {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .blog-one__img-boximg {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .gallery-page__singleimg {
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .blog-one__imgimg {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+  }
+  .close-button {
+    background-color: transparent;
+    border: aliceblue;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    float: right;
+  }
+  
+  .close-button:hover {
+    color: #ff0000; /* Set the color of the close button on hover */
+  }
+  .centered-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* background-color: rgba(255, 255, 255, 0.9); Adjust as needed */
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Adjust as needed */
+    z-index: 1000; /* Ensure the modal is on top of other elements */
+  }
+
+  @media screen and (max-width: 1500px) {
+    div[style="width: fit-content;"] {
+      width: 100%;
+      text-align: center; /* Optionally center align the button */
+    }
+    
+    video {
+      width: 100%;
+      height: auto; /* Maintain aspect ratio */
+      max-width: 100%; /* Ensure video doesn't exceed screen width */
+    }
+  }
+  @media (min-width: 768px) { .container_data { width: 730px; } }
+/* @media (min-width: 992px) { .container { width: 964px; } } */
+/* @media (min-width: 992px) { .container { width: 870px; } } */
+@media (min-width: 1200px) { .container_data { width: 1255px; } }

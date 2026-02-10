@@ -1,0 +1,48 @@
+/* .password-input-container {
+    position: relative;
+  }
+  
+  .fa-eye-slash,
+  .fa-eye {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+  } */
+  /* .helpWhiteBox
+{
+  width: 37px;
+  height: 48px;
+  color: aliceblue;
+  position: absolute;
+  top: 47px;
+  right: 10px;
+  border-radius: 5px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;;
+} */
+
+.helpWhiteBox {
+  position: relative;
+  /* display: inline-block; */
+}
+
+.fa-eye-slash,
+.fa-eye {
+  position: absolute;
+  right: 10px; /* Adjust the right position as needed */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #f6f5f5; /* Default color */
+}
+
+.fa-eye:hover,
+.fa-eye-slash:hover {
+  color: #333; /* Color on hover */
+}
+
+

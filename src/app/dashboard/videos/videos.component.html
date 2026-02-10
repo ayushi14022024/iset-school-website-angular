@@ -1,0 +1,90 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<section class="portfolio-one filter-item pt-0 pb-0">
+  <div class="container_data" style="max-width: 1100px;">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="section-title text-center mb-5">
+
+          <h5 class="section-title__tagline">Events Videos</h5>
+          <h2 class="section-title__title">Video Gallery</h2>
+        </div><!-- section-title -->
+      </div>
+    </div>
+
+    <owl-carousel-o *ngIf="matdailog==false && this.modal==false && videoModal==true" [options]="vedioOptions" class="video-gallery">
+      <ng-container *ngIf="videosList && videosList.length > 0">
+        <ng-container *ngFor="let video of videosList">
+          <ng-template carouselSlide>
+            <div   *ngIf="(video.isPaid==false && video.paymentIs_done==false)  || (video.isPaid==true && video.paymentIs_done==true)" class="event-image-container">
+              <div class="gallery-page__single all-unset" (click)="openVideoModal(video?.video_url)">
+                <div>
+                  <video controls style="width: 100%; max-width: 100%; height: 300px;">
+                    <source [src]="video?.video_url" type="video/mp4">
+                  </video>
+                  <div class="gallery-page__icon gallery-item-caption">
+                    <a><span class="icon-plu"><i class="fa-regular fa-circle-play"></i></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div  *ngIf="!paymentDataIdSet.has(video._id) && video.isPaid==false"  class="event-image-container"> -->
+              <div  *ngIf=" (video.isPaid==true && video.paymentIs_done==false)"  class="event-image-container">
+              <div class="gallery-page__single all-unset" (click)="model(video.price,video._id)">
+                <div>
+                  <video controls style="width: 100%; max-width: 100%; height: 300px;">
+                    <source [src]="video?.video_url" type="video/mp4">
+                  </video>
+                  <div class="gallery-page__icon gallery-item-caption">
+                    <a><span class="icon-plu"><i class="fa-regular fa-circle-play"></i></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </ng-container>
+    </owl-carousel-o>
+
+  </div>
+ 
+</section>
+
+<!-- <div *ngIf="matdailog==true && videoModal==false">
+  <div>
+    <button class="close-button" (click)="closeDialog()">  <i class="fas fa-times"></i></button>
+  </div>
+  <video controls style="width: 100%; max-width: 100%;">
+    <source [src]="video" type="video/mp4">
+  </video>
+
+</div> -->
+
+<div *ngIf="matdailog==true && videoModal==false && this.modal==false">
+  <div style="width: fit-content;">
+    <button class="close-button" (click)="closeDialog()">  <i class="fas fa-times"></i></button>
+  </div>
+  <video controls style="width: 1000px; height:400px">
+    <source [src]="video" type="video/mp4">
+  </video>
+
+</div>
+<div *ngIf="this.modal==true && videoModal==false && matdailog==false" class="centered-modal">
+  <div class="modal__content">
+    <h1>This Content is paid</h1>
+
+    <p>
+      You need to pay ${{this.price}} to view this video!
+    </p>
+
+    <a  [routerLink]="['/payment',PayvideoId,this.price]" class="nisoz-btn">
+      <span class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span><span
+        class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span>
+      <span class="nisoz-btn__text">Pay Now</span>
+    </a>
+
+    <a (click)="close()" class="modal__close">&times;</a>
+  </div>
+</div>

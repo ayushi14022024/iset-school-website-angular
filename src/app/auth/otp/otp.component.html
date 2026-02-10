@@ -1,0 +1,36 @@
+<section class="customLoginSection">
+	<div class="container">
+		<div class="row">
+			<div class="col-xxl-12 col-md12">
+				<div class="loginWrapper">
+					<div class="logWrapCard">
+						<div class="logoTextHeaderWrap">
+							<a routerLink="/login"> <img class="logImg" src="assets/img/logo.png"> </a>
+						</div>
+						<div class="loginHeadTitle" style="margin-bottom: 20px;">
+							Forgot Password 
+						</div>
+                        <form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+                            <div class="form-group digit-group" data-group-name="digits" data-autosubmit="false" autocomplete="off">
+                                <!-- <label>Enter OTP</label> -->
+                                <div class="otp-input">
+                                <input type="text" id="digit-1" name="digit-1" data-next="digit-2" #otp1 required="true" maxLength="1" formControlName="firstOtp"
+                                (keyup)="otpController($event, otp2, '', 1)"/>
+                                <input type="text" id="digit-2" name="digit-2" data-next="digit-3" data-previous="digit-1" #otp2 required="true" maxLength="1" formControlName="secondOtp"
+                                (keyup)="otpController($event, otp3, otp1, 2)" />
+                                <input type="text" id="digit-3" name="digit-3" data-next="digit-4" data-previous="digit-2" #otp3 required="true" maxLength="1" formControlName="thirdOtp"
+                                (keyup)="otpController($event, otp4, otp2, 3)" />
+                                <input type="text" id="digit-4" name="digit-4" data-next="digit-5" data-previous="digit-3" #otp4 required="true" maxLength="1" formControlName="forthOtp"
+                                (keyup)="otpController($event, '', otp3, 4)" />
+                                </div>
+                            </div>
+                            <div class="customInnerRow fullWidthGrid loginSubmit">
+                                <button type="submit" class="btn btn-primary">Verify OTP</button>
+                            </div>
+                        </form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

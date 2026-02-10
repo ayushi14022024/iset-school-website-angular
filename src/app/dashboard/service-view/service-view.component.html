@@ -1,0 +1,105 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Services</li>
+        </ul>
+        <h1 class="title h2">Services</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="text-block">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>{{serviceList?.service}}</h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row">
+                  <!--Blog One Single Start-->
+                  <!-- {{serviceAllListbyId | json}} Hello World Hello WorldHello WorldHello WorldHello World -->
+                  <div class="services-details__thumb">
+                    <img [src]="serviceList?.service_image" alt="">
+                  </div>
+                  <div class="ttm-team-member-single-content row pt-5 align-items-center"
+                    *ngFor="let service of serviceAllListbyId?.features ;let i = index">
+                    <div *ngIf="i%2!==0">
+                      <div class="col-lg-5 col-md-5">
+                        <div class="featured-item featured-team-item ttm-item-view-leftimage">
+                          <div class="services-details__banner__1 mb-5">
+                            <img [src]="service.featured_img">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="ttm-team-member-single-content-area col-xs-12 col-sm-12 col-md-7 col-lg-7 pt-0">
+                        <div class="ttm-team-member-content shadow-box">
+                          <div class="ttm-team-member-single-list">
+
+                            <div class="ttm-team-member-single-content">
+                              <div class="ttm-team-member-content">
+                                <div class="section-title mb-3">
+                                  <div class="title-header">
+                                    <h3 class="services-details__content__title">{{ service.title }}</h3>
+                                  </div>
+                                </div>
+                                <p>{{ service.description }}</p>
+                              </div>
+                            </div>
+                            <div class="sep_holder_box width-100 mt-20 mb-35">
+                              <span class="sep_holder"><span class="sep_line"></span></span>
+                            </div>
+
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div *ngIf="i%2===0">
+                      <div class="ttm-team-member-single-content-area col-xs-12 col-sm-12 col-md-7 col-lg-7 pt-0">
+                        <div class="ttm-team-member-content shadow-box">
+                          <div class="ttm-team-member-single-list">
+
+                            <div class="ttm-team-member-single-content">
+                              <div class="ttm-team-member-content">
+                                <div class="section-title mb-3">
+                                  <div class="title-header">
+                                    <h3 class="services-details__content__title">{{ service.title }}</h3>
+
+                                  </div>
+                                </div>
+                                <p>{{ service.description }}</p>
+                              </div>
+                            </div>
+                            <div class="sep_holder_box width-100 mt-20 mb-35">
+                              <span class="sep_holder"><span class="sep_line"></span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-5 col-md-5">
+                        <div class="featured-item featured-team-item ttm-item-view-leftimage">
+                          <div class="services-details__banner__1 mb-5">
+                            <img [src]="service.featured_img">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

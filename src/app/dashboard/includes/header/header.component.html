@@ -1,0 +1,259 @@
+<!-- <div class="page-wrapper"> -->
+
+<section class="topbar">
+  <div class="container">
+    <div class="topbar__wrapper">
+      <ul class="list-unstyled topbar__list">
+        <li>
+          <span class="fas fa-envelope"></span>
+          <a href="mailto:needhelp@company.com">needhelp@company.com</a>
+        </li>
+        <li>
+          <a href="https://maps.google.com/?q=Your+Address"><span class="fas fa-map-marker"></span>
+            36 broklyn golden street. New
+            York. USA</a>
+        </li>
+      </ul>
+
+      <div class="topbar__social" style="margin-top: 10px;">
+        <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+        <!-- <a href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a> -->
+        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+        <!-- <a href="https://twitter.com/"><img style="height: 25px; width: 25px"
+            src="../assets/images/socialPlatform/twitter.png" alt=""></a>
+        <a href="https://www.facebook.com/"><img style="height: 25px; width: 25px"
+            src="../assets/images/socialPlatform/facebook.png" alt=""></a>
+        <a href="https://www.tiktok.com/"><img style="height: 25px; width: 25px"
+            src="../assets/images/socialPlatform/tiktok.png" alt=""></a>
+        <a href="https://www.linkedin.com/"><img style="height: 25px; width: 25px"
+            src="../assets/images/socialPlatform/linkedIn.png" alt=""></a>
+        <a href="https://www.instagram.com/"><img style="height: 25px; width: 25px"
+            src="../assets/images/socialPlatform/instagram.png" alt=""></a> -->
+      </div>
+    </div>
+  </div>
+</section>
+<header *ngIf="this.togglebar==false" class="main-header">
+  <nav class="main-menu" >
+    <div class="container d-flex align-items-center">
+
+      <div class="main-menu__nav">
+        <ul class="main-menu__list">
+          <li class="dropdown megamenu">
+            <a routerLink="/">Home</a>
+          </li>
+          <li class="dropdown">
+            <a routerLink="/project">Projects <i class="fa-solid fa-angle-down"></i></a>
+            <ul class="dropdown-menu">
+              <li *ngFor="let val of projectList; let i = index">
+                <a (click)="gotoproject(val._id)">{{val?.name}}</a>
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a routerLink="/service">Services<i class="fa-solid fa-angle-down"></i></a>
+            <ul>
+              <li *ngFor="let service of serviceList; let i = index"><a
+                  (click)="view(service._id)">{{service.service}}</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a routerLink="/about-us">About Us<i class="fa-solid fa-angle-down"></i></a>
+            <ul>
+              <li class="dropdown">
+                <a routerLink="/review">Reviews</a>
+              </li>
+              <li><a routerLink="/contact">Contact</a></li>
+              <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a routerLink="/press">Press<i class="fa-solid fa-angle-down"></i></a>
+            <ul>
+              <li><a routerLink="/blog">Blog</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a *ngIf="userAuth " routerLink="/school">ISET School<i class="fa-solid fa-angle-down"></i></a>
+            <a *ngIf="!userAuth  ">ISET School<i class="fa-solid fa-angle-down"></i></a>
+            <ul>
+              <ng-container *ngIf="!userAuth  ; else authenticated">
+                <li><a routerLink="/login">Login</a></li>
+                <li><a routerLink="/signup">Signup</a></li>
+              </ng-container>
+              <ng-template #authenticated>
+                <li><a (click)="logOut()">Logout</a></li>
+              </ng-template>
+            </ul>
+          </li>
+          <li><a routerLink="/consultation">ISET Consultation</a></li>
+        </ul>
+      </div>
+      <div class="main-menu__right" >
+        <a  (click)="onClick()" class="main-menu__toggler mobile-nav__toggler">
+          <i class="fa fa-bars"></i>
+        </a>
+      </div>
+      <div class="main-menu__logo">
+        <a>
+          <img src="../assets/images/logo/logo-new.png" width="" height="" alt="Ogency">
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+</header>
+
+
+
+
+<div class="stricky-header stricked-menu main-menu">
+  <div class="sticky-header__content"></div>
+</div>
+<div class="mobile-nav__wrapper" [ngClass]="{'expanded': togglebar}">
+  <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+  <!-- /.mobile-nav__overlay -->
+  <div class="mobile-nav__content">
+    <span class="mobile-nav__close" (click)="closetoggle()"><i class="fa fa-times"></i></span>
+    <div class="logo-box">
+      <a routerLink="/" aria-label="logo image"><img src="../assets/images/logo/logo-new.png" width="96" height="34"
+          alt="nisoz" /></a>
+    </div>
+    <!-- /.logo-box -->
+    <!-- <div class="mobile-nav__container"></div> -->
+    <div class="mobile-nav__container">
+      <ul class="main-menu__list">
+      
+        <li>  <a routerLink="/" (click)="closetoggle()" >Home</a>
+        </li>
+        <li class="dropdown">
+          <a routerLink="/project" (click)="dropdwonexpenderproject()">Projects
+            <!-- <i class="fa-solid fa-angle-down"></i> -->
+            <button aria-label="dropdown toggler"  >
+              <i class="fa fa-angle-down" ></i>
+            </button>
+          </a>
+        
+          <ul [style.display]="dropdwonexpenderprojectdata ? 'block' : 'none'">
+            <li *ngFor="let val of projectList; let i = index">
+              <a (click)="gotoproject(val._id)" >{{val?.name}}</a>
+            </li>
+          </ul>
+        </li>
+        
+        
+
+       
+        <li class="dropdown">
+        <a routerLink="/service" (click)="dropdwonexpenderservice()">Services
+                  <!-- <i class="fa-solid fa-angle-down"></i> -->
+                  <button aria-label="dropdown toggler">
+                    <i class="fa fa-angle-down" ></i>
+                  </button>
+                </a>
+              
+                <ul [style.display]="dropdwonexpenderservicedata ? 'block' : 'none'">
+                  <li *ngFor="let service of serviceList; let i = index"><a
+                    (click)="view(service._id)">{{service.service}}</a></li>
+                </ul>
+         
+        </li>
+        <li class="dropdown">
+          <a  routerLink="/about-us"(click)="dropdwonexpenderaboutus()">About Us
+            <!-- <i class="fa-solid fa-angle-down"></i> -->
+            <button aria-label="dropdown toggler">
+              <i class="fa fa-angle-down" ></i>
+            </button>
+          </a>
+          <ul  [style.display]="dropdwonexpenderaboutusdata ? 'block' : 'none'">
+            <li ><a  routerLink="/review" (click)="closetoggle()">Reviews</a></li>
+            <li><a routerLink="/contact" (click)="closetoggle()">Contact</a></li>
+            <li><a  routerLink="/privacy-policy" (click)="closetoggle()">Privacy Policy</a></li>
+
+          </ul>
+    
+        
+        </li>
+        <li class="dropdown current">
+          <a  routerLink="/press"(click)="dropdwonexpenderpress()">Press
+            <!-- <i class="fa-solid fa-angle-down"></i> -->
+            <button aria-label="dropdown toggler">
+              <i class="fa fa-angle-down" ></i>
+            </button>
+          </a>
+          <ul  [style.display]="dropdwonexpenderpressdata ? 'block' : 'none'">
+            <li ><a  routerLink="/blog"  (click)="closetoggle()">Blog</a></li>
+           
+
+          </ul>
+        
+        </li>
+
+        <li class="dropdown">
+   
+  
+
+              <a   *ngIf="userAuth " routerLink="/school" (click)="dropdwonexpenderisetschool()">ISET School
+                <!-- <i class="fa-solid fa-angle-down"></i> -->
+                <button aria-label="dropdown toggler">
+                  <i class="fa fa-angle-down" (click)="dropdwonexpenderisetschoolclosed()"></i>
+                </button>
+              </a>
+              <a *ngIf="!userAuth  " (click)="dropdwonexpenderisetschool()">ISET School
+                <!-- <i class="fa-solid fa-angle-down"></i> -->
+                <button aria-label="dropdown toggler">
+                  <i class="fa fa-angle-down" (click)="dropdwonexpenderisetschoolclosed()"></i>
+                </button>
+              </a>
+              <ul [style.display]="dropdwonexpenderisetschooldata ? 'block' : 'none'">
+                <ng-container *ngIf="!userAuth  ; else authenticated">
+                  <li><a routerLink="/login"  (click)="closetoggle()">Login</a></li>
+                  <li><a routerLink="/signup"  (click)="closetoggle()">Signup</a></li>
+                </ng-container>
+                <ng-template #authenticated>
+                  <li><a (click)="logOut()">Logout</a></li>
+                </ng-template>
+              </ul>
+         
+
+        </li>
+        <li><a  routerLink="/consultation"  (click)="closetoggle()">ISET Consultation</a></li>
+
+    
+      </ul>
+      <ul class="mobile-nav__contact list-unstyled">
+        <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:needhelp@company.com">needhelp@company.com</a>
+        </li>
+        <li>
+            <i class="fa fa-phone-alt"></i>
+            <a href="tel:+9236809850">+92 (3680) - 9850</a>
+        </li>
+    </ul>
+    </div>
+    <!-- /.mobile-nav__container - list-unstyled">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:needhelp@company.com">needhelp@company.com</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-phone-alt"></i>
+                            <a href="tel:+9236809850">+92 (3680) - 9850</a>
+                        </li>
+                    </ul> /.mobile-nav__contact -->
+    <div class="mobile-nav__social">
+      <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+      <!-- <a href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a> -->
+      <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+    </div><!-- /.mobile-nav__social -->
+  </div>
+  <!-- /.mobile-nav__content -->
+</div>
+
+<!-- </div> -->

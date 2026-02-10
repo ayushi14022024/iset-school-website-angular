@@ -1,0 +1,149 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">ISET Consultation</li>
+        </ul>
+        <h1 class="title h2">ISET Consultation</h1>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="main-container parallax-animation margin-top-0  active-dark-mode">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -40}'>01</div>
+            <div class="text-block Blog-section">
+              <h3 class="box-title md font-85" data-parallax='{"y": -80}'>ISET Consultation </h3>
+              <form [formGroup]="addForm" (ngSubmit)="onSubmit()" class="axil-contact-form">
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row">
+
+
+                  <div class="col-xl-12 col-lg-12">
+
+                    <div class="d-grid mb-5">
+                      <div class="Contact-image Consultation contact-form-box">
+
+                      </div>
+                      <div class="contact-form-box shadow-box mb--30 contact-radius">
+                        <h5 class="section-title__tagline">Consult with us</h5>
+
+                        <h3 class="title">Feel Free To Get In Touch With Us</h3>
+                       
+
+                          <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" formControlName="full_name"
+                              oninput="event.target.value = event.target.value.replace(/[^a-zA-Z ]*/g,'');"
+                              >
+                            <app-input-error [control]="addForm.get('full_name')!"
+                              [MsgKey]="'Full Name'"></app-input-error>
+                          </div>
+                          <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="text" class="form-control"
+                              onkeydown="if(event.key==='.'){event.preventDefault();}"
+                              onkeydown="if(event.key==='.'){event.preventDefault();}"
+                              oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');"
+                              formControlName="mobile_no">
+                            <app-input-error [control]="addForm.get('mobile_no')!"
+                              [MsgKey]="'Mobile Number'"></app-input-error>
+
+                          </div>
+                          <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" class="form-control" formControlName="email"
+                              oninput="emailsmallerLetter(this)">
+                            <app-input-error [control]="addForm.get('email')!" [MsgKey]="' Email'"></app-input-error>
+                          </div>
+                          <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" class="form-control" oninput="onlyfirstcapitalLetter(this)"
+                              formControlName="address">
+                            <app-input-error [control]="addForm.get('address')!" [MsgKey]="'Address'"></app-input-error>
+
+                          </div>
+
+                          <div class="form-group mb--40">
+                            <label>How can we help you?</label>
+                            <textarea name="contact-message" id="contact-message" class="form-control textarea"
+                              cols="30" rows="4" formControlName="user_query"></textarea>
+                            <app-input-error [control]="addForm.get('user_query')!"
+                              [MsgKey]="'Your Message'"></app-input-error>
+
+                          </div>
+                          <!-- <div class="link mb-4 text-center">
+                            <button type="submit" class="button-type-2 style-2"><span>Message Send</span></button>
+                          </div> -->
+                     
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-12 col-lg-12">
+                    <div class="d-grid Customborder">
+                      <div class="Consult-text contact-form-box">
+                        <h3 class="title">Get a Free - 15min Consultation</h3>
+                        <h5 class="section-title__tagline"> Have a new project in mind? Schedule a 15 minute discovery
+                          call and I will at the very least give you some great advice.</h5>
+                      </div>
+                      <div class="calendar-wrap">
+                        <h2 class="month-year">{{monthName}} {{year}}</h2>
+
+                        <table class="calendar">
+                          <thead>
+                            <tr>
+                              <th class="day-title" scope="col" *ngFor="let day of dayNames">{{ day }}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="week" *ngFor="let week of weeks">
+                              <ng-container *ngFor="let date of week">
+                                <td class="day" tabindex="0">
+                                  <span class="day-number" (click)="datedata($event)"  [class.selected]="date === selectedDate" >{{ date }}</span>
+                                </td>
+                              </ng-container>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <app-input-error [control]="addForm.get('date')!" [MsgKey]="'Date'"></app-input-error>
+                        
+                        <div class="link mt-5 text-center">
+                          <button type="submit" class="button-type-2 style-2"><span>Message Send</span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </form>
+
+                
+
+              </div>
+
+            </div>
+
+
+   
+
+    
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>

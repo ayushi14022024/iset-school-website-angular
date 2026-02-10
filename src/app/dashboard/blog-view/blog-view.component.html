@@ -1,0 +1,76 @@
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Blog</li>
+          <li class="button-type-2 style-2" style="float: right; " (click)="back()">Back</li>
+        </ul>
+        <h1 class="title h2">Blog Details</h1>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="main-container parallax-animation margin-top-0">
+
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="text-block Blog-section">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Our <br> Blog</h3>
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row">
+                  <!--Blog One Single Start-->
+                  <div class="col-xl-12 col-lg-12">
+                    <div class="blog-details__content">
+                      <a [href]="blogList.blog_link" class="blog-details__img">
+                        <img [src]="blogList.blog_pic[0]" alt="Blog Image">
+                      </a>
+                      <div class="blog-details__meta">
+                        <div class="blog-details__date">
+                          <p>{{ blogList.createdAt | date: 'dd MMM, yyyy' }}</p>
+                        </div>
+                      </div>
+                      <h3><a class="blog-link" href="{{ blogList.blog_link }}">click to blogLink</a></h3>
+                      <p>{{ blogList.blog_name }}</p>
+                    </div>
+                    <div class="blog-details__bottom">
+                      <div class="blog-details__tags">
+                      </div>
+                      <div class="topbar__social" style="margin-top: 10px;">
+
+                        <a href="https://twitter.com/"><img style="height: 30px; width: 30px"
+                          src="../assets/images/socialPlatform/twitter.png" alt=""></a>
+                      <a href="https://www.facebook.com/"><img style="height: 30px; width: 30px"
+                          src="../assets/images/socialPlatform/facebook.png" alt=""></a>
+                      <a href="https://www.tiktok.com/"><img style="height: 30px; width: 30px"
+                          src="../assets/images/socialPlatform/tiktok.png" alt=""></a>
+                      <a href="https://www.linkedin.com/"><img style="height: 30px; width: 30px"
+                          src="../assets/images/socialPlatform/linkedIn.png" alt=""></a>
+                      <a href="https://www.instagram.com/"><img style="height: 30px; width: 30px"
+                          src="../assets/images/socialPlatform/instagram.png" alt=""></a>
+
+                        <!-- <a href="https://www.google.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.google.com/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.google.com/"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="https://www.google.com/"><i class="fab fa-instagram"></i></a> -->
+                      </div>
+                    </div><!-- details-tags-share -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

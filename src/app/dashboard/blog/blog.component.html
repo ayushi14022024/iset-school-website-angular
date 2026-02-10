@@ -1,0 +1,413 @@
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Blog</li>
+        </ul>
+        <h1 class="title h2">Blog</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -40}'>01</div>
+            <div class="text-block">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Our <br> Blog</h3>
+
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row" *ngIf="viewAllBlogs==false">
+                  <!--Blog One Single Start-->
+                  <!-- <div class="row"> -->
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==0">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+                        </div>
+                        <div class="blog-one__content">
+                          <div class="blog-one__title-box">
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a></h3>
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <!--Blog One Single End-->
+                  <!--Blog One Single Start-->
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="200ms">
+                    <div class="blog-one__single blog-one__single-2" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==1">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+
+                        </div>
+                        <div class="blog-one__content">
+
+                          <div class="blog-one__title-box">
+                            <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a>
+                            </h3>
+
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--Blog One Single End-->
+                  <div class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="300ms">
+                    <div class="blog-one__single blog-one__single-3" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==2">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+
+                        </div>
+                        <div class="blog-one__content">
+
+                          <div class="blog-one__title-box">
+                            <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a>
+                            </h3>
+
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==3">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+
+                        </div>
+                        <div class="blog-one__content">
+
+                          <div class="blog-one__title-box">
+                            <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a>
+                            </h3>
+
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--Blog One Single End-->
+                  <!--Blog One Single Start-->
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="200ms">
+                    <div class="blog-one__single blog-one__single-2" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==4">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+
+                        </div>
+                        <div class="blog-one__content">
+
+                          <div class="blog-one__title-box">
+                            <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a>
+                            </h3>
+
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--Blog One Single End-->
+                  <div class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="300ms">
+                    <div class="blog-one__single blog-one__single-3" *ngFor="let blog of blogList; let i = index">
+                      <div *ngIf="i==5">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                          </div>
+                          <div class="blog-one__date">
+                            <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                          </div>
+                        </div>
+                        <div class="blog-one__meta">
+                          <div class="blog-one__meta__author">
+                            <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                                alt="{{ blog.written_by }}" /></div>
+                            by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                          </div>
+
+                        </div>
+                        <div class="blog-one__content">
+
+                          <div class="blog-one__title-box">
+                            <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                            <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                                }}</a>
+                            </h3>
+
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <!-- </div> -->
+                </div>
+                <div *ngIf="viewAllBlogs==true" class="row">
+
+                  <!-- <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="100ms" *ngFor="let blog of blogList; let i = index">
+                        <div class="blog-one__single"   >
+
+                            <div class="blog-one__img-box">
+                                <div class="blog-one__img">
+                                    <img [src]="blog.blog_pic[0]" alt="">
+                                </div>
+                                <div class="blog-one__date">
+                                    <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                                </div>
+                            </div>
+                            <div class="blog-one__meta">
+                                <div class="blog-one__meta__author">
+                                    <div class="blog-one__meta__thumb"><img src="assets/images/blog/author-1.png" alt="{{ blog.written_by }}" /></div>
+                                    by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                                </div>
+                                 2 Comments
+                            </div>
+                            <div class="blog-one__content">
+                                <div class="blog-one__title-box">
+                                    <h3 class="blog-one__title"><a   (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name }}</a></h3>
+                                </div>
+                                <div class="blog-one__btn-box">
+                                    <a   (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                                    <a   (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> -->
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single" *ngFor="let blog of result1; let i = index">
+
+                      <div class="blog-one__img-box">
+                        <div class="blog-one__img">
+                          <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                        </div>
+                        <div class="blog-one__date">
+                          <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                        </div>
+                      </div>
+                      <div class="blog-one__meta">
+                        <div class="blog-one__meta__author">
+                          <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                              alt="{{ blog.written_by }}" /></div>
+                          by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                        </div>
+                      </div>
+                      <div class="blog-one__content">
+                        <div class="blog-one__title-box">
+                          <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                              }}</a></h3>
+                        </div>
+                        <div class="blog-one__btn-box">
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+
+                  <!--Blog One Single End-->
+                  <!--Blog One Single Start-->
+                  <div class="col-xl-6 col-lg-4 wow fadeInUp" data-wow-delay="200ms">
+                    <div class="blog-one__single blog-one__single-2" *ngFor="let blog of result2; let i = index">
+
+                      <div class="blog-one__img-box">
+                        <div class="blog-one__img">
+                          <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                        </div>
+                        <div class="blog-one__date">
+                          <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                        </div>
+                      </div>
+                      <div class="blog-one__meta">
+                        <div class="blog-one__meta__author">
+                          <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                              alt="{{ blog.written_by }}" /></div>
+                          by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                        </div>
+                      </div>
+                      <div class="blog-one__content">
+
+                        <div class="blog-one__title-box">
+                          <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+
+                          <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                              }}</a>
+                          </h3>
+
+                        </div>
+                        <div class="blog-one__btn-box">
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <!--Blog One Single End-->
+                  <div class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="300ms">
+                    <div class="blog-one__single blog-one__single-3" *ngFor="let blog of result3; let i = index">
+
+                      <div class="blog-one__img-box">
+                        <div class="blog-one__img">
+                          <img [src]="blog.blog_pic[0]" alt="" style="height: 230Px;">
+                        </div>
+                        <div class="blog-one__date">
+                          <p>{{ blog.createdAt | date: 'dd/MM/yyyy' }}</p>
+                        </div>
+                      </div>
+                      <div class="blog-one__meta">
+                        <div class="blog-one__meta__author">
+                          <div class="blog-one__meta__thumb"><img [src]="blog.blog_pic[0]" 
+                              alt="{{ blog.written_by }}" /></div>
+                          by<br><a href="javascript:void(0)">{{ blog.written_by }}</a>
+                        </div>
+
+                      </div>
+                      <div class="blog-one__content">
+                        <div class="blog-one__title-box">
+                          <!-- <h6 class="blog-one__title"><a href="#">Blog 02</a></h6> -->
+                          <h3 class="blog-one__title"><a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]">{{ blog.blog_name
+                              }}</a>
+                          </h3>
+                        </div>
+                        <div class="blog-one__btn-box">
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]"><span class="icon-right-lg-arrow"></span></a>
+                          <a (click)="scrollToTop()" [routerLink]="['/blog-view',blog?._id]" class="blog-one__btn">Read More</a>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="link mt-5 text-center">
+                <a *ngIf="viewAllBlogs==false   && equal6list==true" (click)="viewall()"
+                  class="button-type-2 style-2"><span>View All Blog</span></a>
+                <a *ngIf="viewAllBlogs==true" (click)="lessall()" class="button-type-2 style-2"><span>Less
+                    Blog</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

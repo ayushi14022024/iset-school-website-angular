@@ -1,0 +1,196 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Services</li>
+        </ul>
+        <h1 class="title h2">Services</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-container parallax-animation margin-top-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 col-md-offset-0">
+        <div class="box-container">
+          <div class="box-type-4 box-item" id="awards" data-parallax='{"y": -80}'>
+            <div class="number" data-parallax='{"y": -40}'>01</div>
+            <div class="text-block">
+              <h3 class="box-title md" data-parallax='{"y": -80}'>Our <br> Services</h3>
+
+              <div class="sm-box-wrap" data-parallax='{"y": -60}'>
+                <div class="row" *ngIf="viewall==false">
+                  <!--Blog One Single Start-->
+
+                  <div class="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single" *ngFor="let service of serviceList; let i = index">
+                      <div *ngIf="i===0">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="service.service_image" alt="">
+                          </div>
+                        </div>
+                        <div class="blog-one__content">
+                          <div class="blog-one__title-box">
+                            <h6 class="blog-one__title">
+                              <a (click)="view(service._id)">Service 0{{ i + 1 }}</a>
+                            </h6>
+                            <br>
+                            <h3 class="blog-one__title">
+                              <a (click)="view(service._id)">{{ service.service }}</a>
+                            </h3>
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="view(service._id)"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="view(service._id)" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single  blog-one__single-2"
+                      *ngFor="let service of serviceList; let i = index">
+                      <div *ngIf="i===1">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="service.service_image" alt="">
+                          </div>
+                        </div>
+                        <div class="blog-one__content">
+                          <div class="blog-one__title-box">
+                            <h6 class="blog-one__title">
+                              <a (click)="view(service._id)">Service 0{{ i + 1 }}</a>
+                            </h6>
+                            <br>
+                            <h3 class="blog-one__title">
+                              <a (click)="view(service._id)">{{ service.service }}</a>
+                            </h3>
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="view(service._id)"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="view(service._id)" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row" *ngIf="viewall==true">
+                  <!--Blog One Single Start-->
+
+                  <div class="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single" *ngFor="let service of serviceList; let i = index">
+                      <div *ngIf="i%2===0">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="service.service_image" alt="">
+                          </div>
+                        </div>
+                        <div class="blog-one__content">
+                          <div class="blog-one__title-box">
+                            <h6 class="blog-one__title">
+                              <a (click)="view(service._id)">Service 0{{ i + 1 }}</a>
+                            </h6>
+                            <br>
+                            <h3 class="blog-one__title">
+                              <a (click)="view(service._id)">{{ service.service }}</a>
+                            </h3>
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="view(service._id)"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="view(service._id)" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xl-5 col-lg-6 wow fadeInUp" data-wow-delay="100ms">
+                    <div class="blog-one__single  blog-one__single-2"
+                      *ngFor="let service of serviceList; let i = index">
+                      <div *ngIf="i%2!==0">
+                        <div class="blog-one__img-box">
+                          <div class="blog-one__img">
+                            <img [src]="service.service_image" alt="">
+                          </div>
+                        </div>
+                        <div class="blog-one__content">
+                          <div class="blog-one__title-box">
+                            <h6 class="blog-one__title">
+                              <a (click)="view(service._id)">Service 0{{ i + 1 }}</a>
+                            </h6>
+                            <br>
+                            <h3 class="blog-one__title">
+                              <a (click)="view(service._id)">{{ service.service }}</a>
+                            </h3>
+                          </div>
+                          <div class="blog-one__btn-box">
+                            <a (click)="view(service._id)"><span class="icon-right-lg-arrow"></span></a>
+                            <a (click)="view(service._id)" class="blog-one__btn">Read More</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="link mt-5 text-center">
+                <a *ngIf="viewall==false && equal2list==true" (click)="viewalldata()"
+                  class="button-type-2 style-2"><span>View All Services</span></a>
+
+                <a *ngIf="viewall==true" (click)="lessalldata()" class="button-type-2 style-2"><span>Less
+                    Services</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<section class="cta-one jarallax" data-jarallax="" data-speed="0.3" data-imgposition="50% -100%">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-xl-8 wow fadeInLeft animated" data-wow-delay="200ms"
+        style="visibility: visible; animation-delay: 200ms; animation-name: fadeInLeft;">
+        <div class="section-title">
+          <h2 class="section-title__title">Grow With Community &amp; Experience Endless Possibilities</h2>
+        </div>
+      </div>
+      <div class="col-md-4 col-xl-4 text-end wow fadeInRight animated" data-wow-delay="300ms"
+        style="visibility: visible; animation-delay: 300ms; animation-name: fadeInRight;">
+        <div class="link mt-5 text-center">
+          <a routerLink="/project" class="button-type-2 style-2"><span>Discover More</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="cta-one__text wow fadeInUp animated" data-wow-delay="400ms"
+      style="visibility: visible; animation-delay: 400ms; animation-name: fadeInUp;">
+      <div class="section-title__triangle">
+        <span class="section-title__triangle-left"></span>
+        <span class="section-title__triangle-right"></span>
+      </div>
+      <p>Creative agency services built specifically for your business.</p>
+    </div>
+  </div>
+  <div id="jarallax-container-0"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; overflow: hidden; z-index: -100;">
+    <div class="cta-one__bg jarallax-img"
+      style="background-image: url(&quot;web/assets/assets/images/backgrounds/cta-bg-1.jpg&quot;); object-fit: cover; object-position: 50% 50%; max-width: none; position: fixed; top: 0px; left: 0px; width: 1349px; height: 436.5px; overflow: hidden; pointer-events: none; transform-style: preserve-3d; backface-visibility: hidden; will-change: transform, opacity; margin-top: -23.25px; transform: translate3d(0px, 51.15px, 0px);"
+      data-jarallax-original-styles="background-image: url(assets/images/backgrounds/cta-bg-1.jpg);"></div>
+  </div>
+</section>

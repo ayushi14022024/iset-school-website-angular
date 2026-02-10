@@ -1,0 +1,101 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+
+<div class="active-dark-mode">
+  <div class=" breadcrum-area">
+    <div class="container">
+      <div class="breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li class="active">Reviews</li>
+        </ul>
+        <h1 class="title h2">Reviews</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="main-container parallax-animation">
+  <!--Testimonial One Start-->
+  <section class="testimonial-one">
+    <div class="testimonial-one__inner">
+      <div class="testimonial-one__bg" style="background-image: url(../assets/images/backgrounds/testimonial-one-bg.jp);">
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-4">
+            <div class="testimonial-one__left">
+              <div class="section-title text-left">
+                <!-- <p class="section-title__tagline"><span>//</span> our testimonials <span>//</span> -->
+                <!-- </p> -->
+                <h2 class="section-title__title">What they’re
+                  talking about us</h2>
+              </div>
+              <p class="testimonial-one__left-text">How to pursue pleasure rationally encounter
+                consequences
+                that painful again is there anyone who loves.</p>
+              <div class="testimonial-one__ratting-box">
+                <div class="testimonial-one__ratting">
+                  <span class="fas fa-star"></span>
+                  <span class="fas fa-star"></span>
+                  <span class="fas fa-star"></span>
+                  <span class="fas fa-star"></span>
+                  <span class="fas fa-star"></span>
+                </div>
+                <p>4.9 Average rating</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-8">
+            <div class="testimonial-one__right">
+              <div class="testimonial-one__img-1">
+                <img src="../assets/assets/images/testimonial/testimonial-one-img-1.jpg" alt="">
+                <div class="testimonial-one__img-2">
+                  <img src="../assets/assets/images/testimonial/testimonial-one-img-2.jpg" alt="">
+                </div>
+              </div>
+              <owl-carousel-o [options]="imageOptions">
+                <ng-container *ngFor="let review of reviewList; let i = index">
+                  <ng-template carouselSlide>
+                    <div class="item">
+                      <div class="testimonial-one__single">
+                        <div class="testimonial-one__client-info-and-quote">
+                          <div class="testimonial-one__client-info">
+                            <h3>{{ review.full_name }}</h3>
+                            <p>{{ review.title }}</p>
+                            <p>{{ review.company }}</p>
+                            <p>{{ review.location }}</p>
+                          </div>
+                          <div class="testimonial-one__quote">
+                            <span class="icon-quote"></span>
+                          </div>
+                        </div>
+                        <p *ngIf="!readdata && getWordCount(review.description) > 50">
+                          {{ review.description | sliceWords:50 }}{{ getWordCount(review.description) > 50 ? '...' : ''
+                          }}
+                          <a (click)="toggleRead()" style="color: rgb(30, 30, 110);"
+                            *ngIf="getWordCount(review.description) > 50">read more</a>
+                        </p>
+                        <p *ngIf="readdata || getWordCount(review.description) <= 50">
+                          {{ review.description }}
+                          <a (click)="toggleRead()" style="color: rgb(22, 22, 113);" *ngIf="readdata">read less</a>
+                        </p>
+
+
+                      </div>
+                    </div>
+                  </ng-template>
+                </ng-container>
+              </owl-carousel-o>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

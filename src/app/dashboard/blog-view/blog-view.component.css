@@ -1,0 +1,8 @@
+.blog-link {
+  color: blue; /* Set the hyperlink color to blue */
+  text-decoration: none; /* Remove underline */
+}
+
+.blog-link:hover {
+  text-decoration: underline; /* Add underline on hover */
+}

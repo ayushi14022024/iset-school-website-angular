@@ -1,0 +1,31 @@
+.gallery-page__single {
+    position: relative;
+    overflow: hidden; /* Ensure content does not overflow */
+}
+
+.gallery-page__single img,
+.gallery-page__single video {
+    width: 100%; /* Make both images and videos fill their container */
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Ensure proper rendering as block elements */
+}
+
+/* Additional styles for the video player controls */
+.gallery-page__single video {
+    max-width: 100%; /* Ensure videos don't exceed container width */
+}
+
+/* Adjustments for the gallery icon */
+.gallery-page__icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0; /* Hide the icon by default */
+    transition: opacity 0.3s ease; /* Add smooth transition */
+}
+
+.gallery-page__single:hover .gallery-page__icon {
+    opacity: 1; /* Show the icon on hover */
+}

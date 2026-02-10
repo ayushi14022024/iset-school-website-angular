@@ -1,0 +1,87 @@
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="medium" color="#fff" type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<section class="portfolio-one filter-item pt-0 pb-0">
+  <div class="container_data" style="max-width: 1100px;">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="section-title text-center mb-5">
+
+          <h5 class="section-title__tagline">Events images</h5>
+          <h2 class="section-title__title">Image Gallery</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- <owl-carousel-o *ngIf="this.modal==false" [options]="imageOptions" class="event-image-container">
+      <ng-container *ngFor="let slide of imagesList">
+        <ng-template carouselSlide *ngFor="let imageUrl of slide.image_url">
+          <div *ngIf=" slide.isPaid==true" class="image-container">
+            <img [src]="imageUrl" alt="{{ slide.name }}" class="gallery-image">
+            <div class="overlay" (click)="openImageGallery(imagesList, imageUrl)">
+              <span class="icon">+</span>
+            </div>
+
+          </div>
+          <div *ngIf=" slide.isPaid==false" class="image-container">
+            <img [src]="imageUrl" alt="{{ slide.name }}" class="gallery-image"
+              [style.filter]="blurImage ? 'blur(5px)' : 'none'">
+            <div class="overlay" (click)="model(slide.price,slide._id)">
+              <span class="icon">+</span>
+            </div>
+           
+          </div>
+        </ng-template>
+      </ng-container>
+    </owl-carousel-o> -->
+
+
+    <owl-carousel-o *ngIf="!modal" [options]="imageOptions" class="event-image-container">
+      <ng-container *ngFor="let slide of imagesList">
+        <ng-template carouselSlide *ngFor="let imageUrl of slide.image_url">
+          <div class="image-container"  *ngIf=" (slide.isPaid==false && slide.paymentIs_done==false)  || (slide.isPaid==true && slide.paymentIs_done==true)" >
+            <img [src]="imageUrl" alt="{{ slide.name }}" class="gallery-image">
+            <div class="overlay" (click)="openImageGallery(imagesList, imageUrl)">
+              <span class="icon">+</span>
+            </div>
+          </div>
+          <div class="image-container" *ngIf=" (slide.isPaid==true && slide.paymentIs_done==false)">
+            <img [src]="imageUrl" alt="{{ slide.name }}" class="gallery-image" [style.filter]="blurImage ? 'blur(5px)' : 'none'">
+            <div class="overlay" (click)="model(slide.price, slide._id)">
+              <span class="icon">+</span>
+            </div>
+          </div>
+        </ng-template>
+      </ng-container>
+    </owl-carousel-o>
+  </div>
+</section>
+
+
+<ngx-image-gallery [images]="images" style="    background-color: rgba(13, 13, 14, 0.85);
+    height: 700px; " (close)="onCloseGallery()"></ngx-image-gallery>
+
+
+
+<div *ngIf="this.modal==true" class="centered-modal">
+  <div class="modal__content">
+    <h1>This Content is paid</h1>
+
+    <p>
+      You need to pay ${{ this.price  }} to view this image!
+    </p>
+
+    <a   [routerLink]="['/payment',PayimageId,this.price]" class="nisoz-btn">
+      <span class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span><span
+        class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span>
+      <span class="nisoz-btn__text">Pay Now</span>
+     
+    </a>
+    <!-- <a  class="nisoz-btn">
+
+      <span (click)="paymentapi()" class="nisoz-btn__text">Pay Now</span>
+     
+    </a> -->
+    <a (click)="close()" class="modal__close">&times;</a>
+  </div>
+</div>

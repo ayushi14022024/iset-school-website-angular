@@ -1,0 +1,93 @@
+<footer class="main-footer">
+  <div class="main-footer__bg"></div>
+  <div class="container">
+    <div class="main-footer__top wow fadeInUp" data-wow-delay="100ms">
+      <div class="main-menu__logo">
+        <a>
+          <img src="../assets/images/logo/logo-new.png" width="" height="" alt="Ogency">
+
+        </a>
+      </div><!-- /.footer-logo -->
+      <div class="main-footer__social">
+        <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+        <!-- <a href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a> -->
+        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+        <!-- <a href="https://twitter.com/"  style="    background-color: #1b1515;"><img 
+            src="../assets/images/socialPlatform/twitter.png" alt=""></a>
+        <a href="https://www.facebook.com/"  style="    background-color: #1b1515;"><img 
+            src="../assets/images/socialPlatform/facebook.png" alt=""></a>
+        <a href="https://www.tiktok.com/"  style="    background-color: #1b1515;"><img 
+            src="../assets/images/socialPlatform/tiktok5.png" alt=""></a>
+        <a href="https://www.linkedin.com/"  style="    background-color: #1b1515;"><img 
+            src="../assets/images/socialPlatform/linkedIn.png" alt=""></a>
+        <a href="https://www.instagram.com/"  style="    background-color: #1b1515;"><img 
+            src="../assets/images/socialPlatform/instagram.png" alt=""></a> -->
+      </div><!-- /.footer-social -->
+    </div><!-- footer-top -->
+
+
+    <div class="row">
+      <div class="col-lg-3 col-md-6 wow fadeInUp animated" data-wow-delay="200ms"
+        style="visibility: visible; animation-delay: 200ms; animation-name: fadeInUp;">
+        <div class="main-footer__navmenu">
+          <p>ISET Agency combines strategic business development acumen with global publicity expertise to build brands,
+            bosses, and businesses while delivering success across unlimited sectors. </p>
+        </div><!-- /.footer-menu -->
+      </div>
+      <div class="col-lg-2 col-md-4 wow fadeInUp animated" data-wow-delay="300ms"
+        style="visibility: visible; animation-delay: 300ms; animation-name: fadeInUp;">
+        <div class="main-footer__navmenu">
+          <ul>
+            <li><a (click)="scrollToTop()" routerLink="/about-us">About</a></li>
+            <li><a (click)="scrollToTop()" routerLink="/school">ISET School</a></li>
+            <li><a (click)="scrollToTop()" routerLink="/contact">Contact</a></li>
+            <li><a (click)="scrollToTop()" routerLink="/terms-condition">Terms & Condition</a></li>
+            <li><a (click)="scrollToTop()" routerLink="/privacy-policy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4 wow fadeInUp animated" data-wow-delay="400ms"
+        style="visibility: visible; animation-delay: 400ms; animation-name: fadeInUp;">
+        <div class="main-footer__about">
+          <p class="main-footer__about__text">36 broklyn golden street. New<br> York. USA</p>
+          <ul class="main-footer__about__info">
+            <li><span class="fas fa-phone-square"></span><a href="tel:+923680006800">+92 (3680) 00 - 6800</a></li>
+            <li><span class="fas fa-envelope"></span><a href="mailto:needhelp@company.com">needhelp@company.com</a></li>
+          </ul>
+        </div><!-- /.footer-about -->
+      </div>
+      <div class="col-lg-4 col-md-12 wow fadeInUp animated" data-wow-delay="500ms"
+        style="visibility: visible; animation-delay: 500ms; animation-name: fadeInUp;">
+        <div class="main-footer__newsletter">
+          <h5 class="main-footer__newsletter__text">Subscribe to get latest updates on daily basis</h5>
+          <form class="main-footer__email-box mc-form" [formGroup]="form" (ngSubmit)="subscribe()"
+            data-url="MC_FORM_URL" novalidate="true">
+            <div class="main-footer__email-input-box">
+              <input type="email" placeholder="Email address" formControlName="email" name="EMAIL">
+              <app-input-error [control]="form.get('email')!" [MsgKey]="'email'"></app-input-error>
+            </div>
+            <button type="submit" class="nisoz-btn">
+              <span class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span><span
+                class="nisoz-btn__shape"></span><span class="nisoz-btn__shape"></span>
+              <span class="nisoz-btn__text">Subscribe</span>
+            </button>
+          </form>
+          <div class="mc-form__response"></div>
+        </div><!-- /.footer-mailchimp -->
+      </div>
+    </div>
+
+  </div><!-- /.container -->
+</footer><!-- /.main-footer -->
+
+<section class="copyright text-center">
+  <div class="container wow fadeInUp" data-wow-delay="500ms">
+    <p class="copyright__text">© Copyright <span class="dynamic-year"></span><!-- /.dynamic-year --> by <a
+        routerLink="/about-us">ISET Agency</a></p>
+  </div><!-- /.container -->
+</section><!-- /.copyright -->
+
+
+

@@ -1,0 +1,28 @@
+.stripe-card {
+    background-color:#252627;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 10px 10px;
+    font-size: 18px;
+    margin-bottom: 27px;
+ 
+  }
+  
+  .stripe-element {
+    margin-bottom: 15px;
+  }
+  
+  .stripe-element input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  
+  .stripe-element input:focus {
+    outline: none;
+    border-color: #66afe9;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+  

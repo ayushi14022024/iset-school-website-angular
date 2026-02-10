@@ -1,0 +1,30 @@
+/* .password-input-container {
+    position: relative;
+  } */
+  
+  /* .fa-eye-slash,
+  .fa-eye {
+    position: absolute;
+    
+    right: 10px; 
+
+    cursor: pointer;
+    top: 66%;
+    transform: translateY(-30%);
+  }
+
+  .form-control {
+    padding-right: 30px; 
+  } */
+  .close-button {
+    background-color: transparent;
+    border: aliceblue;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    /* float: right; */
+  }
+  
+  .close-button:hover {
+    color: #ff0000; /* Set the color of the close button on hover */
+  }
